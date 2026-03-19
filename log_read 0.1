@@ -1,0 +1,46 @@
+def file_read(filename):
+    with open(filename,'r') as f:
+        return f.readlines()
+def lines(data):
+    cnt=0
+    for line in data:
+        if line.strip():
+            cnt+=1
+    return cnt
+def error_cnt(data):
+    cnt=0
+    ch=',.:;"\{}[]-=?/+$%#@!^&*()<>~`'
+    for line in data:
+        lt=line.lower().split(" ")
+        for word in lt:
+            if word.strip(ch) == 'error':
+                cnt+=1
+    return cnt
+def warning_cnt(data):
+    cnt=0
+    ch=',.:;"\{}[]-=+$%#@!^&*()<>~`'
+    for line in data:
+        lt=line.lower().split(" ")
+        for word in lt:
+            if word.strip(ch) == 'warning':
+                cnt+=1
+    return cnt
+def rank_words(data,n):
+    d={}
+    ch=',.:;"\{}[]-=+$%#@!^&*()<>~`'
+    for line in data:
+        lt1=line.split()
+        for word in lt1:
+            word=word.strip(ch)
+            d[word]=d.get(word,0)+1
+    lt=list(d.items())
+    lt.sort(key=lambda s:s[-1],reverse=True)
+    return lt[n][0]
+def file_lower(filename):
+    with open(filename,'r') as fo:
+        filename=filename.replace(".txt","_lower.txt")
+        fi= open(filename,'w')
+        data = fo.readlines()
+        for line in data:
+            fi.write(line.lower())
+        fi.close()
